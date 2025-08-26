@@ -20,10 +20,10 @@ public class CategoriaDAO {
     }
 
     public void inserir(Categoria categoria){
-        String sql = "insert into java_categoria values(?,?)";
+        String sql = "insert into java_categoria values(seqc,nextval,?)";
         try(Connection connection = Conexao.conectar()){
             ps = connection.prepareStatement(sql);
-            ps.setLong(1,categoria.getId());
+            //ps.setLong(1,categoria.getId());
             ps.setString(2, categoria.getCategoria());
             ps.execute();
 

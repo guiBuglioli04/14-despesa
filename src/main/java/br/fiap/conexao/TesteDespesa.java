@@ -13,22 +13,31 @@ public class TesteDespesa {
         DespesaDAO dao = new DespesaDAO();
         String data = "19/08/2025";
         DateTimeFormatter mascara = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-/*        Despesa despesa = new Despesa();
-        despesa.setId(100L);
-        despesa.setDescricao("viagem de uber para a fiap");
-        despesa.setValor(70.32);
-        despesa.setData(LocalDate.parse(data,mascara));
-        despesa.setCategoria(new Categoria(2L,""));
-        dao.inserir(despesa);*/
+//        Despesa despesa = new Despesa();
+//        //despesa.setId(100L);
+//        despesa.setDescricao("parcela do carro");
+//        despesa.setValor(1000.30);
+//        despesa.setData(LocalDate.parse(data,mascara));
+//        despesa.setCategoria(new Categoria(3L,""));
+//        dao.inserir(despesa);
 
-        List<Despesa> lista = dao.listar();
-        for (Despesa despesa:lista){
+//        List<Despesa> lista = dao.listar();
+//        for (Despesa despesa:lista){
+//            System.out.println(despesa.getId());
+//            System.out.println(despesa.getDescricao());
+//            System.out.println("R$"+despesa.getValor());
+//            System.out.println(despesa.getData().format(mascara));
+//
+//        }
+        //impressão dos dados do método relátorio
+        List<Despesa> lista = dao.relatorio();
+               for (Despesa despesa:lista){
             System.out.println(despesa.getId());
             System.out.println(despesa.getDescricao());
             System.out.println("R$"+despesa.getValor());
             System.out.println(despesa.getData().format(mascara));
+                   System.out.println("");
 
-        }
-
+       }
     }
 }
